@@ -23,7 +23,7 @@ Natural-language parsing uses an OpenAI-compatible API when `OPENAI_API_KEY` is 
 | Layer | Tech |
 | --- | --- |
 | API | FastAPI, SQLAlchemy, PostgreSQL |
-| Frontend | React, TypeScript, Vite, Tailwind |
+| Frontend | React, JavaScript, Vite, Tailwind |
 | Bot | FastAPI webhook + Telegram Bot API |
 | Deploy (bot) | Render (`render.yaml`) |
 
@@ -43,7 +43,9 @@ Natural-language parsing uses an OpenAI-compatible API when `OPENAI_API_KEY` is 
 cd "Expense Tracker"
 ```
 
-### 2. Start Postgres
+### 2. Start Postgres (optional)
+
+The backend defaults to local SQLite, so PostgreSQL is only needed if you want to run the Docker database or use hosted Postgres.
 
 ```bash
 docker compose up -d
@@ -63,11 +65,13 @@ cp backend/.env.example backend/.env
 Edit `backend/.env`. For local Docker Postgres:
 
 ```env
-DATABASE_URL=postgresql+psycopg://expense:expense@localhost:5433/expense_tracker
+DATABASE_URL=sqlite:///./expense_tracker.db
 OPENAI_API_KEY=
 OPENAI_BASE_URL=https://api.openai.com/v1
 OPENAI_MODEL=gpt-4o-mini
 ```
+
+To use Docker Postgres instead, set `DATABASE_URL=postgresql+psycopg://expense:expense@localhost:5433/expense_tracker`.
 
 Leave `OPENAI_API_KEY` empty to use the regex fallback, or set it for smarter parsing.
 
